@@ -1,0 +1,483 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#ffffff;--bg2:#f8f9fb;--bg3:#f1f3f7;--bg4:#e8eaef;
+--text:#111318;--text2:#4a5065;--text3:#8a90a0;
+--border:#e2e5ed;--border2:#cdd0db;
+--accent:#1a6ef5;--accent-bg:#eef3fe;--accent-text:#0c44a0;
+--green:#1a7a3c;--green-bg:#eaf4ef;--green-text:#0e4a24;
+--red:#c0392b;--red-bg:#fdf0ee;--red-text:#7a1f14;
+--yellow:#8a6200;--yellow-bg:#fef9ec;--yellow-text:#5a3e00;
+--purple:#5b3ec0;--purple-bg:#f2effe;--purple-text:#321f80;
+--teal:#0e7a6a;--teal-bg:#eaf5f3;--teal-text:#064a3e;
+--orange:#b85000;--orange-bg:#fff3ea;--orange-text:#7a3000;
+--radius:8px;--radius-lg:12px;
+}
+[data-theme="dark"]{
+--bg:#0f1117;--bg2:#171a23;--bg3:#1e2130;--bg4:#262b3a;
+--text:#e8eaf0;--text2:#9098b4;--text3:#555e78;
+--border:#2a2f3f;--border2:#363d52;
+--accent:#4d8cf5;--accent-bg:#0d1e3a;--accent-text:#a0c0ff;
+--green:#3db868;--green-bg:#0a1f12;--green-text:#7adca0;
+--red:#e05a4a;--red-bg:#1f0a0a;--red-text:#f0a090;
+--yellow:#d4a020;--yellow-bg:#1f1800;--yellow-text:#f0cc70;
+--purple:#8b6ef0;--purple-bg:#13092a;--purple-text:#c0a0ff;
+--teal:#2dcfb4;--teal-bg:#031a16;--teal-text:#70e0cc;
+--orange:#e07830;--orange-bg:#1f0d00;--orange-text:#f0b070;
+}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:14px;line-height:1.6;min-height:100vh;transition:background .2s,color .2s}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+
+.topbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 1.25rem;display:flex;align-items:center;justify-content:space-between;height:52px;gap:12px}
+.logo{font-size:15px;font-weight:500;color:var(--text);display:flex;align-items:center;gap:8px;flex-shrink:0}
+.logo-dot{width:22px;height:22px;background:var(--accent);border-radius:5px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700}
+.topbar-right{display:flex;align-items:center;gap:8px}
+.theme-toggle{background:var(--bg3);border:1px solid var(--border);color:var(--text2);font-size:12px;padding:5px 10px;border-radius:6px;cursor:pointer;font-family:inherit;transition:all .15s;white-space:nowrap}
+.theme-toggle:hover{border-color:var(--border2);color:var(--text)}
+
+.tabs-nav{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 1.25rem;display:flex;overflow-x:auto;scrollbar-width:none;gap:0}
+.tabs-nav::-webkit-scrollbar{display:none}
+.tab-btn{padding:12px 14px;font-size:13px;font-weight:400;color:var(--text3);cursor:pointer;border:none;background:none;border-bottom:2px solid transparent;white-space:nowrap;transition:all .15s;font-family:inherit}
+.tab-btn:hover{color:var(--text2)}
+.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:500}
+
+.content{max-width:900px;margin:0 auto;padding:1.5rem 1.25rem}
+
+.hero{padding:1.5rem 0 1rem}
+.hero-label{font-size:11px;color:var(--accent);font-weight:500;letter-spacing:1px;text-transform:uppercase;margin-bottom:.5rem}
+.hero-title{font-size:22px;font-weight:500;line-height:1.2;margin-bottom:.5rem;color:var(--text)}
+.hero-desc{font-size:13px;color:var(--text2);max-width:560px;margin-bottom:1.25rem}
+.stats-row{display:flex;gap:1rem;flex-wrap:wrap}
+.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:.75rem 1rem;min-width:90px}
+.stat-num{font-size:22px;font-weight:500;color:var(--accent)}
+.stat-lbl{font-size:11px;color:var(--text3);margin-top:2px}
+
+.progress-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem;margin-bottom:1.5rem}
+.progress-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem}
+.progress-title{font-size:14px;font-weight:500;color:var(--text)}
+.reset-btn{background:none;border:1px solid var(--border);color:var(--text3);font-size:12px;padding:4px 10px;border-radius:5px;cursor:pointer;font-family:inherit;transition:all .15s}
+.reset-btn:hover{border-color:var(--red);color:var(--red)}
+.bar-track{background:var(--bg3);border-radius:100px;height:7px;overflow:hidden}
+.bar-fill{height:100%;background:var(--accent);border-radius:100px;transition:width .4s;width:0%}
+.bar-meta{display:flex;justify-content:space-between;margin-top:6px;font-size:12px;color:var(--text3)}
+
+.phase-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);margin-bottom:1rem;overflow:hidden}
+.phase-hdr{padding:1rem 1.25rem;display:flex;align-items:flex-start;gap:10px;cursor:pointer;user-select:none;transition:background .15s}
+.phase-hdr:hover{background:var(--bg3)}
+.phase-num-badge{font-size:11px;color:var(--text3);background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:2px 7px;white-space:nowrap;flex-shrink:0;margin-top:2px;font-family:monospace}
+.phase-info{flex:1}
+.phase-name{font-size:15px;font-weight:500;color:var(--text);margin-bottom:3px}
+.phase-sub{font-size:12px;color:var(--text3)}
+.phase-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.chevron{font-size:12px;color:var(--text3);transition:transform .25s;flex-shrink:0;margin-top:4px}
+.phase-card.open .chevron{transform:rotate(180deg)}
+.phase-body{display:none;padding:0 1.25rem 1.25rem;border-top:1px solid var(--border)}
+.phase-card.open .phase-body{display:block}
+
+.sec{margin-top:1.25rem}
+.sec-label{font-size:11px;color:var(--text3);font-weight:500;letter-spacing:.5px;text-transform:uppercase;margin-bottom:.5rem;display:flex;align-items:center;gap:8px}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--border)}
+.checks{display:flex;flex-direction:column;gap:4px}
+.ci{display:flex;align-items:flex-start;gap:9px;padding:7px 9px;border-radius:6px;cursor:pointer;border:1px solid transparent;transition:all .12s}
+.ci:hover{background:var(--bg3);border-color:var(--border)}
+.ci.done{background:var(--green-bg);border-color:transparent}
+.cb{width:15px;height:15px;border:1.5px solid var(--border2);border-radius:3px;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all .12s}
+.ci.done .cb{background:var(--green);border-color:var(--green)}
+.ck{display:none;color:#fff;font-size:9px;font-weight:700}
+.ci.done .ck{display:block}
+.cl{font-size:13px;color:var(--text2);line-height:1.5;transition:color .12s}
+.ci.done .cl{color:var(--text3);text-decoration:line-through;text-decoration-color:var(--text3)}
+
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:.75rem;margin-top:1rem}
+.ib{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:.875rem}
+.ib-title{font-size:11px;font-weight:500;margin-bottom:.5rem;display:flex;align-items:center;gap:5px}
+.ib ul{padding-left:1rem;font-size:12px;color:var(--text2)}
+.ib li{margin-bottom:3px;line-height:1.5}
+
+.badge{display:inline-flex;align-items:center;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:400}
+.b-blue{background:var(--accent-bg);color:var(--accent-text);border:1px solid var(--accent-bg)}
+.b-green{background:var(--green-bg);color:var(--green-text);border:1px solid var(--green-bg)}
+.b-red{background:var(--red-bg);color:var(--red-text);border:1px solid var(--red-bg)}
+.b-yellow{background:var(--yellow-bg);color:var(--yellow-text);border:1px solid var(--yellow-bg)}
+.b-purple{background:var(--purple-bg);color:var(--purple-text);border:1px solid var(--purple-bg)}
+.b-teal{background:var(--teal-bg);color:var(--teal-text);border:1px solid var(--teal-bg)}
+.b-orange{background:var(--orange-bg);color:var(--orange-text);border:1px solid var(--orange-bg)}
+
+.interview-section{margin-bottom:1.5rem}
+.interview-category{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);margin-bottom:.75rem;overflow:hidden}
+.int-hdr{padding:.875rem 1.25rem;display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none;transition:background .15s}
+.int-hdr:hover{background:var(--bg3)}
+.int-title{font-size:14px;font-weight:500;color:var(--text)}
+.int-body{display:none;border-top:1px solid var(--border)}
+.interview-category.open .int-body{display:block}
+.interview-category.open .chevron{transform:rotate(180deg)}
+.qa-item{padding:.875rem 1.25rem;border-bottom:1px solid var(--border)}
+.qa-item:last-child{border-bottom:none}
+.q{font-size:13px;font-weight:500;color:var(--text);margin-bottom:.5rem;display:flex;align-items:flex-start;gap:8px}
+.q-num{background:var(--accent-bg);color:var(--accent-text);border-radius:3px;padding:1px 6px;font-size:11px;font-weight:500;flex-shrink:0;margin-top:1px}
+.a{font-size:13px;color:var(--text2);line-height:1.6;padding-left:28px}
+.a-toggle{font-size:11px;color:var(--accent);cursor:pointer;padding-left:28px;display:inline-block;margin-top:3px;user-select:none}
+.a-text{display:none}
+.a-text.visible{display:block}
+
+.tip-box{background:var(--accent-bg);border:1px solid var(--border);border-radius:var(--radius);padding:.875rem 1rem;margin-bottom:1.25rem}
+.tip-title{font-size:12px;font-weight:500;color:var(--accent-text);margin-bottom:.375rem}
+.tip-text{font-size:12px;color:var(--text2);line-height:1.6}
+
+.daily-header{background:var(--green-bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1rem 1.25rem;margin-bottom:1.25rem}
+.daily-header .phase-name{color:var(--green-text)}
+.pre-header{background:var(--yellow-bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1rem 1.25rem;margin-bottom:1.25rem}
+.pre-header .phase-name{color:var(--yellow-text)}
+.int-header{background:var(--purple-bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1rem 1.25rem;margin-bottom:1.25rem}
+.int-header .phase-name{color:var(--purple-text)}
+</style>
+
+<h2 class="sr-only">SQA Master Checklist — comprehensive quality assurance guide with interview prep</h2>
+
+<div class="topbar">
+  <div class="logo"><div class="logo-dot">Q</div> SQA Checklist</div>
+  <div class="topbar-right">
+    <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()">Dark mode</button>
+  </div>
+</div>
+
+<div class="tabs-nav">
+  <button class="tab-btn active" onclick="showTab('all',this)">All phases</button>
+  <button class="tab-btn" onclick="showTab('daily',this)">Daily routine</button>
+  <button class="tab-btn" onclick="showTab('prerelease',this)">Pre-release</button>
+  <button class="tab-btn" onclick="showTab('interview',this)">Interview prep</button>
+</div>
+
+<div class="content">
+
+<div id="tab-all">
+  <div class="hero">
+    <div class="hero-label">Senior SQA Engineer · SDLC Guide</div>
+    <div class="hero-title">End-to-end quality assurance checklist</div>
+    <div class="hero-desc">Covers all 12 phases from requirements to post-release. Click items to track your progress.</div>
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-num" id="s-total">0</div><div class="stat-lbl">Total items</div></div>
+      <div class="stat-card"><div class="stat-num" id="s-done">0</div><div class="stat-lbl">Completed</div></div>
+      <div class="stat-card"><div class="stat-num" id="s-pct">0%</div><div class="stat-lbl">Progress</div></div>
+    </div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-top"><div class="progress-title">Overall progress</div><button class="reset-btn" onclick="resetAll()">Reset all</button></div>
+    <div class="bar-track"><div class="bar-fill" id="gbar"></div></div>
+    <div class="bar-meta"><span id="gbar-lbl">0 / 0</span><span id="gbar-pct">0%</span></div>
+  </div>
+  <div id="phases-wrap"></div>
+</div>
+
+<div id="tab-daily" style="display:none">
+  <div class="daily-header">
+    <div class="phase-name">Daily SQA routine</div>
+    <div class="phase-sub" style="margin-top:4px;color:var(--text2)">Run through these every working day to stay on top of quality</div>
+  </div>
+  <div id="daily-wrap"></div>
+</div>
+
+<div id="tab-prerelease" style="display:none">
+  <div class="pre-header">
+    <div class="phase-name">Pre-release quick checklist</div>
+    <div class="phase-sub" style="margin-top:4px;color:var(--text2)">Last gate before every production release — must pass all critical items</div>
+  </div>
+  <div id="pre-wrap"></div>
+</div>
+
+<div id="tab-interview" style="display:none">
+  <div class="int-header">
+    <div class="phase-name">SQA interview prep</div>
+    <div class="phase-sub" style="margin-top:4px;color:var(--text2)">Common questions with clear, simple answers. Tap "Show answer" to reveal.</div>
+  </div>
+  <div class="tip-box">
+    <div class="tip-title">How to use this section</div>
+    <div class="tip-text">Read each question, think of your own answer first, then tap "Show answer" to compare. The answers here are short and easy to understand — use them as a starting point and add your own examples from experience.</div>
+  </div>
+  <div id="interview-wrap"></div>
+</div>
+
+</div>
+
+<script>
+const PHASES=[
+  {n:"01",title:"Requirement analysis",sub:"Clarity · Completeness · Testability",badge:"b-blue",cats:[
+    {name:"Requirement clarity",items:["Verify requirements are written in clear, simple language","Confirm each requirement has a unique ID","Check every requirement is testable with a measurable outcome","Validate no contradictory or duplicate requirements exist","Ensure non-functional requirements (performance, security) are documented","Confirm no placeholders or TBDs remain unresolved"]},
+    {name:"Acceptance criteria",items:["Every user story has acceptance criteria in Given-When-Then format","Criteria are specific and measurable — not vague","Criteria cover happy path, error path, and edge cases","AC is agreed upon by Product Owner, Dev, and QA"]},
+    {name:"Stakeholder communication",items:["Attend requirement review meetings with all stakeholders","Document meeting notes and share within 24 hours","Raise clarifications in writing — not just verbally","Dev, QA, and Business are aligned on feature scope"]},
+    {name:"Risk identification",items:["Identify high-risk areas: new integrations, payments, complex logic","Document technical risks with owners","Flag ambiguous requirements as risks","Confirm mitigation strategies exist for critical risks"]},
+  ],
+  bp:["Use 3-Amigos meetings (Dev, QA, BA) for each user story","Ask 'How would we test this?' for every requirement","Create a Requirements Traceability Matrix early","Track requirement changes formally"],
+  risks:["Accepting vague requirements without raising questions","Skipping non-functional requirements until late","Assuming requirements are stable — always track changes","Not documenting verbal agreements"]},
+
+  {n:"02",title:"Test planning",sub:"Strategy · Resources · Tools · Estimation",badge:"b-purple",cats:[
+    {name:"Test strategy",items:["Define what is in scope and explicitly what is out of scope","Document test levels: unit, integration, system, UAT, regression","Define test types: functional, security, performance, compatibility","Identify all test environments needed","Document entry and exit criteria for each test phase","Define defect severity and priority classification"]},
+    {name:"Resource & tool planning",items:["Identify QA resources: manual testers, automation engineers","Confirm test management tool is available (TestRail, Zephyr, JIRA)","Select automation framework (Selenium, Playwright, Cypress)","Confirm CI/CD pipeline integration requirements","Ensure performance testing tools are ready (JMeter, k6)"]},
+    {name:"Estimation",items:["Estimate test case creation time per feature","Estimate test execution time for manual and automation","Include buffer for defect retesting and regression cycles","Document estimation assumptions and share with stakeholders"]},
+    {name:"Entry and exit criteria",items:["Entry criteria: code deployed, unit tests passing, build stable","Exit criteria: test coverage %, defect thresholds met","Agree on exit criteria with Product Owner and Dev Lead","Create suspension criteria if build is too unstable to test"]},
+  ],
+  bp:["Keep test plan light in Agile — don't over-document","Review and update test plan at every sprint retro","Define 'done' collaboratively with the team","Use risk-based testing to focus on high-value areas"],
+  risks:["Over-planning without executing","Not agreeing on entry/exit criteria with stakeholders","Underestimating regression testing time","Ignoring non-functional testing until go-live week"]},
+
+  {n:"03",title:"Test design",sub:"Test cases · RTM · Coverage",badge:"b-teal",cats:[
+    {name:"Test case creation",items:["Write test cases for all acceptance criteria","Include positive, negative, and boundary test cases","Each test case should test one thing with one expected result","Add preconditions, steps, and expected results to every test case","Apply techniques: equivalence partitioning, boundary value analysis","Peer review all test cases before execution","Tag test cases: smoke, regression, sanity, full regression"]},
+    {name:"Test data preparation",items:["Identify all data needed for each test scenario","Create datasets covering boundary values and edge cases","Mask or anonymize any production data used in test environments","Document how to recreate test data sets","Set up data refresh scripts for repeatable execution"]},
+    {name:"Traceability matrix (RTM)",items:["Map every requirement to at least one test case","Confirm no requirement is untested","Update RTM whenever requirements change","Share RTM with stakeholders as a coverage report","Escalate any coverage gaps before test execution starts"]},
+  ],
+  bp:["Use Given-When-Then format for test cases tied to user stories","Store test cases in a tool, not in spreadsheets","Build regression suite incrementally each sprint","Write test cases for non-functional scenarios too"],
+  risks:["Over-documenting test cases instead of actually testing","Missing edge cases by focusing only on happy path","RTM not updated after requirement changes","Test data not version-controlled — causes flaky tests"]},
+
+  {n:"04",title:"Test environment setup",sub:"Readiness · Configuration · Access · Data",badge:"b-orange",cats:[
+    {name:"Environment readiness",items:["Confirm all environments are provisioned (QA, staging, UAT)","Verify environment matches production configuration closely","Validate all services and integrations are deployed","Confirm third-party service mocks are configured","Verify environment is stable and not shared with unstable branches"]},
+    {name:"Configuration & access",items:["Verify correct build version is deployed","Confirm environment config values are correct (API endpoints, feature flags)","Validate database migrations have run successfully","All QA team members have access to the test environment","Test user accounts with different roles are created and working"]},
+    {name:"Data setup",items:["Load baseline test data before execution begins","Confirm database backup and restore scripts work","Validate seed data matches test case preconditions","Test data cleanup procedures are documented and verified"]},
+  ],
+  bp:["Use an environment readiness checklist as a pre-execution gate","Automate environment health checks in CI/CD","Create an environment status page shared with all stakeholders","Use Infrastructure as Code for reproducible environments"],
+  risks:["Starting tests in an unstable environment — creates false defects","Environment diverging from production — bugs missed","Manual setup without documentation — can't be reproduced","Shared environments causing interference between teams"]},
+
+  {n:"05",title:"Test execution",sub:"Execution · Defects · Regression · Reporting",badge:"b-green",cats:[
+    {name:"Execution process",items:["Run smoke/sanity tests before starting full test cycle","Follow test case steps exactly — document any deviations","Log actual results for every test case (pass/fail/blocked/skipped)","Record screenshots and logs for every defect found","Execute tests in priority: critical first, then high, medium, low","Run exploratory testing alongside scripted tests","Update execution status in test management tool daily"]},
+    {name:"Defect reporting",items:["Log defects immediately — not at end of day","Include: title, steps to reproduce, expected vs actual, environment, severity, priority","Attach screenshots or video to every defect","Verify defect is reproducible before logging","Link defects to failing test cases and requirements","Follow up on defects in daily standup"]},
+    {name:"Retesting & regression",items:["Retest fixed defects in the same environment they were found","Verify the fix resolves root cause, not just the symptom","Run regression suite after every significant code change","Automate regression tests to reduce manual effort over time","Track regression defects (new bugs introduced by fixes) separately"]},
+    {name:"Daily reporting",items:["Send daily test execution summary to stakeholders","Report: tests run, passed, failed, blocked today","Highlight any new critical or high defects","Flag blockers preventing test execution","Escalate timeline risks immediately"]},
+  ],
+  bp:["Automate repetitive tests, explore manually","Document test decisions in test notes","Keep test environment frozen during critical testing","Involve developers in defect triage to speed up fixes"],
+  risks:["Testing without a stable build — wasted effort","Not retesting related areas when a fix is applied","Logging incomplete defects that can't be reproduced","Skipping regression under time pressure — regressions reach production"]},
+
+  {n:"06",title:"Defect management",sub:"Lifecycle · Severity vs Priority · RCA",badge:"b-red",cats:[
+    {name:"Defect lifecycle",items:["Use standard lifecycle: New → Assigned → Fixed → Retest → Closed/Reopened","Review all open defects daily during test execution","Hold defect triage meetings at least 3x per week","No defect should stay in 'New' status longer than 24 hours","Track defect aging — flag anything open more than 5 business days","Close defects only after successful retest"]},
+    {name:"Severity vs priority",items:["Critical severity: system crash, data loss, security breach, payment failure","High severity: core feature broken, no workaround","Medium severity: partial functionality, workaround exists","Low severity: cosmetic issue, minor UI problem","P1 priority: must fix before release","P2: fix in current sprint if possible","P3/P4: backlog for future sprint","Align severity and priority with Product Owner in triage"]},
+    {name:"Root cause analysis",items:["Perform RCA for all Critical and High severity defects","Identify defect origin: requirement gap, code error, design flaw, test gap","Use 5 Whys or Fishbone diagram for complex defects","Add regression tests to prevent defect from recurring","Share RCA findings at sprint retrospective"]},
+  ],
+  bp:["Never negotiate severity — only priority is business-driven","Use defect escape rate to measure QA effectiveness","Create a defect prevention checklist from RCA findings","Make defect triage a time-boxed, focused activity"],
+  risks:["Mixing up severity and priority — wrong fix order","Closing defects without retesting","Not doing RCA on critical bugs — same bugs recur","Defect backlog growing without stakeholder visibility"]},
+
+  {n:"07",title:"Test automation",sub:"Strategy · Framework · CI/CD",badge:"b-purple",cats:[
+    {name:"Automation strategy",items:["Automate tests that run 5 or more times","Focus on: stable, high-frequency, regression tests","Follow automation pyramid: unit > integration > E2E","Select framework based on tech stack","Define automation coverage goals and review quarterly","Agree on automation scope with manual team to avoid duplication"]},
+    {name:"Framework design",items:["Use Page Object Model (POM) or similar design pattern","Implement data-driven testing for reusable logic","Store config (base URL, timeouts, credentials) in config files","Use explicit waits — never use hard-coded sleep statements","Implement proper logging and screenshot capture on failure","Tag tests for selective execution (smoke, regression, nightly)","Store automation code in version control"]},
+    {name:"Maintenance & CI/CD",items:["Allocate 20% of sprint capacity to automation maintenance","Update tests after every UI or API change","Fix or quarantine flaky tests within one sprint","Smoke tests run on every code commit","Full regression runs nightly","Failing smoke tests block merge to main branch","Test results published automatically after each pipeline run"]},
+  ],
+  bp:["Treat test code with same quality standards as production code","Start with API automation before UI — faster and more stable","Publish automation dashboard visible to whole team","Review test results after every CI run — never ignore failures"],
+  risks:["Automating unstable features — high maintenance cost","Aiming for 100% automation — focus on ROI instead","Flaky tests ignored for weeks — destroys trust in automation","No code review for automation scripts — quality degrades"]},
+
+  {n:"08",title:"Performance, security & other testing",sub:"Performance · Security · Compatibility · Usability",badge:"b-yellow",cats:[
+    {name:"Performance testing",items:["Define performance benchmarks and SLAs before testing","Run load tests at 100%, 150%, and 200% of peak expected load","Conduct stress tests to find the breaking point","Run soak/endurance tests for 8-24 hours to detect memory leaks","Profile API response times (p95/p99 latency)","Document baseline metrics for future comparison"]},
+    {name:"Security testing",items:["Run OWASP Top 10 vulnerability checks","Test authentication: brute force protection, session management","Validate authorization: users cannot access other users' data","Test for SQL injection, XSS, and command injection","Verify sensitive data is never logged or exposed in responses","Check HTTPS is enforced everywhere","Scan dependencies for known CVEs (Snyk, OWASP Dependency-Check)"]},
+    {name:"Compatibility & usability",items:["Test on all supported browsers (Chrome, Firefox, Safari, Edge)","Test on supported mobile devices (iOS and Android)","Test responsive layouts at defined breakpoints","Validate accessibility compliance (WCAG 2.1 AA)","Verify UI matches design mockups","Confirm all error messages are user-friendly and actionable","Check keyboard navigation works for all interactive elements"]},
+  ],
+  bp:["Integrate security scanning (SAST) in CI pipeline from day one","Performance test in a production-mirror environment only","Make accessibility part of definition of done","Use real user data to base performance test scenarios"],
+  risks:["Running performance tests on under-resourced environments — invalid results","Treating security as a final phase activity","Only testing on Chrome — Safari bugs reach production","Skipping usability review — technically correct but unusable product ships"]},
+
+  {n:"09",title:"Release validation",sub:"Smoke testing · Go/No-Go · Sign-offs",badge:"b-orange",cats:[
+    {name:"Smoke testing",items:["Execute smoke test suite on release candidate build in staging","Verify all critical user journeys work end-to-end","Confirm all integrations are functioning","Block release if any smoke test fails","Run smoke tests within 2 hours of build deployment"]},
+    {name:"Go/No-Go criteria",items:["Zero open Critical (P1) defects","Less than 3 open High (P2) defects — all accepted by Product Owner","At least 95% of planned tests executed","At least 90% pass rate on executed tests","All key user journeys passed in staging","Performance benchmarks met","Security scan completed with no critical findings","Rollback plan documented and verified"]},
+    {name:"Sign-offs",items:["QA Lead sign-off: testing complete, exit criteria met","Product Owner sign-off: functionality accepted","Dev Lead sign-off: deployment runbook ready","Release notes reviewed and approved","Known issues list documented and accepted in writing"]},
+  ],
+  bp:["Never skip staging smoke tests even under deadline pressure","Document the Go/No-Go decision with names and timestamp","Automate smoke tests for consistency","Hold release readiness meeting 24 hours before deploy"],
+  risks:["Verbal Go/No-Go without written sign-off","Skipping smoke tests to save 30 minutes","Too many open high defects carried into production","Not verifying the rollback plan works"]},
+
+  {n:"10",title:"Post-release activities",sub:"Production validation · Monitoring · Lessons learned",badge:"b-teal",cats:[
+    {name:"Production validation",items:["Run smoke tests in production immediately after deployment","Validate critical flows with real production data (read-only accounts)","Confirm all integrations work in production","Monitor error rates for the first 30 minutes post-deploy","Verify feature flags are set correctly in production"]},
+    {name:"Monitoring",items:["Confirm APM is active (Datadog, New Relic)","Verify error tracking is capturing exceptions (Sentry)","Check alerts for SLA breaches are configured","Monitor key business metrics for anomalies","Set up 24-hour heightened monitoring after major releases"]},
+    {name:"Post-release bugs & lessons learned",items:["Triage all production bugs within 2 hours","Investigate production bugs with RCA: how did it escape QA?","Add test coverage for every production bug found","Track defect escape rate as a QA KPI","Hold sprint retrospective within 3 days of release","Update QA process based on retrospective action items"]},
+  ],
+  bp:["Define a war-room process for critical production incidents","Monitor synthetic transactions in production continuously","Debrief within 48 hours while memories are fresh","Track defect escape rate per release"],
+  risks:["Assuming deployment succeeded without production smoke test","Not monitoring after release — silent failures go undetected","Ignoring post-release bugs as 'production support' only","No retrospective means same mistakes repeated next sprint"]},
+
+  {n:"11",title:"Documentation & reporting",sub:"Reports · Metrics · Knowledge sharing",badge:"b-blue",cats:[
+    {name:"Test reports",items:["Publish test summary report at end of each test cycle","Include: scope, execution summary, defect summary, coverage, risks","Create daily status reports during active execution","Generate defect trend charts (opened vs closed over time)","Ensure reports are accessible to all stakeholders"]},
+    {name:"Quality metrics",items:["Track defect density per feature area","Measure test coverage: % of requirements covered","Report defect escape rate: production bugs / total bugs found","Track automation coverage: % of regression suite automated","Measure mean time to detect and resolve defects","Track test cycle time: days from start to exit criteria met"]},
+    {name:"Knowledge sharing",items:["Maintain QA wiki with processes, templates, and tool guides","Create automation framework onboarding guide","Run knowledge sharing sessions within QA team monthly","Document tribal knowledge before team members rotate or leave","Cross-train manual testers on automation basics"]},
+  ],
+  bp:["Automate metric collection where possible","Use dashboards for real-time quality visibility","Keep reports concise — executive summary first, detail second","Version-control QA documentation alongside code"],
+  risks:["Too many metrics without insights — overwhelms stakeholders","Vanity metrics masking low quality coverage","No documentation for new team members","Reporting only at phase end — stakeholders surprised by bad news"]},
+
+  {n:"12",title:"Continuous improvement",sub:"Retrospectives · Process · Metrics",badge:"b-green",cats:[
+    {name:"Retrospectives",items:["Hold QA retrospective after each sprint or release","Use format: Stop/Start/Continue or Mad/Sad/Glad","Track action items with owners and due dates","Review previous retro actions at next retro opening","Invite Dev and Product to joint retros at least quarterly"]},
+    {name:"Process improvements",items:["Review and update test templates and checklists quarterly","Evaluate new testing tools annually","Identify bottlenecks in test execution workflow","Automate repetitive QA admin tasks","Benchmark QA metrics against industry standards","Pilot new techniques: AI-assisted testing, mutation testing"]},
+    {name:"Metrics tracking",items:["Establish baseline quality metrics at project start","Review metric trends monthly with team lead","Set quarterly improvement targets","Report quality health score to leadership quarterly","Use metrics to justify QA investment and headcount"]},
+  ],
+  bp:["Make improvement actions SMART (Specific, Measurable, Achievable, Relevant, Time-bound)","Build a QA community of practice for peer learning","Invest in team upskilling: automation, performance, security","Validate improvements actually improved quality, not just process"],
+  risks:["Retros without action items — feel-good sessions with no change","Changing too many things at once — hard to measure what worked","Process improvements not tracked — forgotten in 2 weeks","Not measuring the impact of improvement initiatives"]},
+];
+
+const DAILY={sections:[
+  {name:"Morning — start of day",items:["Check CI/CD pipeline status — any overnight failures?","Review defect tracker: any new P1 or P2 defects logged?","Check test environment is healthy and accessible","Review yesterday's execution status and carry forward blockers","Read through any new requirement updates or change requests","Attend daily standup — share progress, blockers, and risks"]},
+  {name:"During the day — core work",items:["Execute planned test cases per today's schedule","Log defects immediately upon discovery — don't batch them","Follow up on defects marked Fixed — retest promptly","Update test case status in test management tool in real time","Communicate blockers to team lead immediately — don't wait","Run automation suite if triggered by a new deployment","Review automation test results if run overnight","Participate in defect triage if scheduled"]},
+  {name:"End of day — wrap up",items:["Update test execution count in test management tool","Send daily status report to stakeholders","Document any decisions or assumptions made today","Create or update test cases based on today's findings","Check tomorrow's plan and flag any dependencies or risks","Ensure no defects sit in 'New' status overnight"]},
+]};
+
+const PRERELEASE={sections:[
+  {name:"Build verification",items:["Correct release candidate is deployed to staging","Build version matches release documentation","All features in release scope are present and deployed","No unwanted features or debug code included","All configuration changes applied correctly"]},
+  {name:"Critical test execution",items:["Full smoke test suite passed — zero failures acceptable","All critical path test cases executed manually","Payment or transaction flows verified end-to-end","Authentication and authorization flows tested","Main user journeys passed from start to finish","Data migrations ran successfully (if any)","All integrations confirmed operational"]},
+  {name:"Defect status",items:["Zero open Critical (P1) defects","All High (P2) defects acknowledged by Product Owner","All defects fixed in this release retested and closed","No new regression defects from last 24 hours unresolved","Defect trend is declining — not spiking before release"]},
+  {name:"Sign-offs & readiness",items:["QA Lead sign-off obtained and documented","Product Owner formal acceptance received","Dev Lead confirms no known stability risks","Release notes are accurate and approved","Known issues list agreed and documented in writing","Rollback plan documented, reviewed, and tested","On-call team briefed on release and potential risks","Monitoring dashboards confirmed active"]},
+]};
+
+const INTERVIEW=[
+  {category:"QA fundamentals",badge:"b-blue",questions:[
+    {q:"What is the difference between QA, QC, and testing?",a:"QA (Quality Assurance) is about the process — making sure we are building the product the right way. QC (Quality Control) is about checking the product itself. Testing is one activity within QC — actually running tests to find defects. Think of it this way: QA prevents defects, QC detects defects, and testing is the tool used to detect them."},
+    {q:"What is the difference between severity and priority?",a:"Severity is how badly a defect affects the system. Priority is how urgently it needs to be fixed. Example: a typo on the homepage has low severity but may have high priority because the CEO will see it. A crash in a rarely-used admin page has high severity but low priority because almost nobody uses it. Developers fix based on priority, but QA classifies based on severity."},
+    {q:"What is a test plan and what does it contain?",a:"A test plan is a document that explains how testing will be done for a project. It typically includes: scope (what will and won't be tested), test strategy, resources and tools, timeline and schedule, entry and exit criteria, risk and mitigation, and roles and responsibilities. In Agile, test plans are lighter — often just a few pages."},
+    {q:"What is regression testing and why is it important?",a:"Regression testing means re-running existing tests after a code change to make sure nothing that was working before is now broken. It is important because fixing one bug can accidentally break another feature. Without regression testing, you can release a product that works for new features but breaks old ones — which is often worse than not releasing at all."},
+    {q:"What is the difference between black-box and white-box testing?",a:"Black-box testing means testing the application without knowing the internal code — you only test inputs and outputs. White-box testing means testing with knowledge of the code structure — testers can see the logic, branches, and paths. Most QA engineers do black-box testing. Developers usually do white-box testing when writing unit tests."},
+  ]},
+  {category:"Test design techniques",badge:"b-teal",questions:[
+    {q:"What is equivalence partitioning?",a:"Equivalence partitioning means dividing input data into groups where all values in a group should behave the same way. Instead of testing every single input, you pick one value from each group. Example: for an age field that accepts 18-65, you test one value below 18 (invalid), one between 18-65 (valid), and one above 65 (invalid). This saves time while keeping good coverage."},
+    {q:"What is boundary value analysis?",a:"Boundary value analysis means testing the edges of input ranges, because bugs are most likely to occur at the boundaries. For an age field that accepts 18-65, you would test: 17 (just below), 18 (lower boundary), 19 (just above lower), 64, 65 (upper boundary), and 66 (just above). This is always used alongside equivalence partitioning."},
+    {q:"What is a traceability matrix (RTM)?",a:"A Requirements Traceability Matrix is a table that links every requirement to one or more test cases. It helps answer: 'Have we tested everything?' and 'Which tests cover which requirement?' If a requirement has no test case, it is a gap. If a test case has no requirement, it might be unnecessary. QA teams use RTM to prove coverage to stakeholders and during audits."},
+  ]},
+  {category:"Defect management",badge:"b-red",questions:[
+    {q:"What information should a good defect report contain?",a:"A good defect report should have: a clear title, steps to reproduce (numbered, specific), the expected result, the actual result, severity and priority, environment details (OS, browser, version), screenshots or video evidence, and the build/version number. The goal is that a developer should be able to reproduce and fix the bug without asking any questions."},
+    {q:"What is the defect lifecycle?",a:"The defect lifecycle tracks a defect from discovery to closure. The typical stages are: New → Assigned → In Progress → Fixed → Retest → Closed. If the fix doesn't work, it goes to Reopened and back to In Progress. Some flows also include Rejected (not a bug) and Deferred (won't fix now). QA owns the New, Retest, Closed, and Reopened states. Dev owns Assigned, In Progress, and Fixed."},
+    {q:"What is root cause analysis (RCA) in defect management?",a:"RCA means finding out why a defect happened, not just what the defect was. The goal is to prevent the same type of defect from happening again. A common method is 5 Whys — ask 'why' five times to get to the root. Example: Bug found in production → Why? It wasn't caught in QA. Why? No test covered that scenario. Why? The requirement was ambiguous. Fix the requirement process, not just the code."},
+  ]},
+  {category:"Test automation",badge:"b-purple",questions:[
+    {q:"What is the test automation pyramid?",a:"The test automation pyramid shows the right proportion of test types. At the bottom (widest, most tests): unit tests — fast, cheap, written by developers. In the middle: integration/API tests — test how components work together. At the top (fewest tests): UI/end-to-end tests — slowest and most expensive to maintain. The idea is to have lots of unit tests, some integration tests, and only the most critical flows automated in UI tests."},
+    {q:"What is the Page Object Model (POM)?",a:"POM is a design pattern for UI automation. Instead of writing test steps directly in test files, you create a separate class for each page that contains all the element locators and actions for that page. Tests then call methods from these page classes. This way, if the UI changes, you only update the page class — not every single test. It makes tests easier to read, write, and maintain."},
+    {q:"What makes a test 'flaky' and how do you fix it?",a:"A flaky test passes sometimes and fails sometimes without any code change. Common causes: hard-coded sleep times, elements not waiting to load, test data conflicts, timing issues in async operations, or tests depending on other tests. Fixes: replace sleeps with explicit waits, isolate test data per test, make each test independent, and add retry logic for known timing issues. Flaky tests should be fixed or quarantined — never ignored."},
+    {q:"When should you NOT automate a test?",a:"Do not automate: tests that run only once or rarely, exploratory testing (needs human judgment), tests for features that are still changing, very complex UI-heavy tests that need visual verification, tests where setup cost is higher than the benefit. Automation has best ROI on stable, frequently-run, regression tests. The goal is not 100% automation — it is smart automation."},
+  ]},
+  {category:"Agile testing",badge:"b-green",questions:[
+    {q:"What is the role of QA in an Agile sprint?",a:"In Agile, QA is involved throughout the sprint — not just at the end. At sprint start: review user stories, attend 3-Amigos, write test cases. During sprint: test features as they're completed, report defects immediately, collaborate with dev to resolve issues fast. At sprint end: regression testing, UAT support, demo validation. QA should never be a bottleneck at the end — testing happens in parallel with development."},
+    {q:"What is shift-left testing?",a:"Shift-left means moving testing activities earlier in the development process — to the left on a timeline. Instead of testing only after the code is built, QA reviews requirements, participates in design reviews, and writes test cases before development starts. This catches defects earlier when they are cheaper and faster to fix. A defect found in requirements costs much less to fix than one found in production."},
+    {q:"What is the 3-Amigos meeting?",a:"The 3-Amigos is a short meeting with three people: a Developer, a QA Engineer, and a Business Analyst (or Product Owner). The goal is to discuss a user story from three perspectives before development starts. Dev asks: 'How should I build this?' QA asks: 'How will I test this?' BA asks: 'Does this match the business need?' This meeting prevents misunderstandings and catches issues before any code is written."},
+  ]},
+  {category:"Performance & security basics",badge:"b-yellow",questions:[
+    {q:"What is the difference between load testing and stress testing?",a:"Load testing checks how the system performs under expected and peak normal traffic — does it meet response time SLAs? Stress testing pushes beyond normal limits to find the breaking point — at what load does the system fail? Think of it this way: load testing checks if the bridge holds the expected traffic. Stress testing finds how many trucks it takes to collapse it."},
+    {q:"What is the OWASP Top 10?",a:"OWASP Top 10 is a widely-used list of the most critical web application security risks. It includes threats like: broken access control (users accessing data they shouldn't), SQL injection (malicious database queries via input fields), XSS (injecting scripts into web pages), insecure authentication, and sensitive data exposure. QA engineers don't need to be security experts, but knowing the Top 10 helps them know what to look for and test."},
+  ]},
+  {category:"Behavioral & process questions",badge:"b-orange",questions:[
+    {q:"How do you handle disagreements with developers about whether something is a bug?",a:"Stay objective — refer to the requirements or acceptance criteria. If the criteria are clear, the discussion is short: either the behavior matches the spec or it doesn't. If the criteria are ambiguous, involve the Product Owner to clarify. Never make it personal. Document the outcome either way — whether it's accepted as a bug, deferred, or classified as 'by design'. The goal is the same: ship quality software."},
+    {q:"How do you prioritize when you have more tests than time?",a:"Use risk-based testing: focus first on the most critical features, the most commonly used paths, and areas that changed most recently. Ask: 'If this fails in production, what is the impact?' High impact + high probability of failure = test first. Communicate the risk of reduced coverage to stakeholders — don't silently skip tests. And make sure the smoke and regression suites are prioritized above exploratory tests when time is short."},
+    {q:"How do you measure the effectiveness of your QA process?",a:"Key metrics: defect escape rate (how many bugs reached production), defect density (bugs per feature area), test coverage percentage, automation coverage, and test cycle time. A low defect escape rate means QA is catching bugs effectively. A high escape rate signals a gap in coverage or process. Metrics should be trended over time — a single data point tells you little, but trends reveal systemic issues."},
+  ]},
+];
+
+let checked={};
+try{checked=JSON.parse(localStorage.getItem('sqa2-checked')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('sqa2-checked',JSON.stringify(checked))}catch(e){}}
+
+function updateProgress(){
+  const all=document.querySelectorAll('.ci');
+  const done=document.querySelectorAll('.ci.done');
+  const t=all.length,d=done.length,p=t?Math.round(d/t*100):0;
+  document.getElementById('s-total').textContent=t;
+  document.getElementById('s-done').textContent=d;
+  document.getElementById('s-pct').textContent=p+'%';
+  document.getElementById('gbar').style.width=p+'%';
+  document.getElementById('gbar-lbl').textContent=d+' / '+t;
+  document.getElementById('gbar-pct').textContent=p+'%';
+}
+
+function makeCI(label,id){
+  const el=document.createElement('div');
+  el.className='ci'+(checked[id]?' done':'');
+  el.innerHTML=`<div class="cb"><span class="ck">✓</span></div><span class="cl">${label}</span>`;
+  el.onclick=()=>{el.classList.toggle('done');checked[id]=el.classList.contains('done');save();updateProgress()};
+  return el;
+}
+
+function buildPhase(p){
+  const card=document.createElement('div');card.className='phase-card';
+  const tags=p.badge?`<span class="badge ${p.badge}" style="font-size:11px">${p.title}</span>`:'';
+  card.innerHTML=`<div class="phase-hdr">
+    <span class="phase-num-badge">${p.n}</span>
+    <div class="phase-info">
+      <div class="phase-name">${p.title}</div>
+      <div class="phase-sub">${p.sub}</div>
+    </div>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="phase-body"></div>`;
+  const hdr=card.querySelector('.phase-hdr');
+  const body=card.querySelector('.phase-body');
+  p.cats.forEach(cat=>{
+    const sec=document.createElement('div');sec.className='sec';
+    const sl=document.createElement('div');sl.className='sec-label';sl.textContent=cat.name;sec.appendChild(sl);
+    const ch=document.createElement('div');ch.className='checks';
+    cat.items.forEach(item=>{
+      const id='p'+p.n+'-'+cat.name.slice(0,8)+'-'+item.slice(0,15);
+      ch.appendChild(makeCI(item,id));
+    });
+    sec.appendChild(ch);body.appendChild(sec);
+  });
+  const ig=document.createElement('div');ig.className='info-grid';ig.style.marginTop='1rem';
+  const bp=document.createElement('div');bp.className='ib';
+  bp.innerHTML=`<div class="ib-title"><span class="badge b-green">Best practices</span></div><ul>${p.bp.map(i=>`<li>${i}</li>`).join('')}</ul>`;
+  const rk=document.createElement('div');rk.className='ib';
+  rk.innerHTML=`<div class="ib-title"><span class="badge b-red">Risks to avoid</span></div><ul>${p.risks.map(i=>`<li>${i}</li>`).join('')}</ul>`;
+  ig.appendChild(bp);ig.appendChild(rk);body.appendChild(ig);
+  hdr.onclick=()=>card.classList.toggle('open');
+  return card;
+}
+
+function buildSimple(data,wrap){
+  data.sections.forEach(s=>{
+    const card=document.createElement('div');card.className='phase-card open';
+    card.innerHTML=`<div class="phase-hdr" style="cursor:default"><div class="phase-info"><div class="phase-name">${s.name}</div></div></div><div class="phase-body" style="display:block"></div>`;
+    const body=card.querySelector('.phase-body');
+    const ch=document.createElement('div');ch.className='checks';ch.style.marginTop='4px';
+    s.items.forEach(item=>{
+      const id='spec-'+s.name.slice(0,8)+'-'+item.slice(0,15);
+      ch.appendChild(makeCI(item,id));
+    });
+    body.appendChild(ch);wrap.appendChild(card);
+  });
+}
+
+function buildInterview(){
+  const wrap=document.getElementById('interview-wrap');
+  INTERVIEW.forEach(cat=>{
+    const sec=document.createElement('div');sec.className='interview-category';
+    sec.innerHTML=`<div class="int-hdr"><div class="int-title"><span class="badge ${cat.badge}" style="margin-right:8px">${cat.category}</span></div><span class="chevron" style="font-size:12px;color:var(--text3)">▼</span></div><div class="int-body"></div>`;
+    const hdr=sec.querySelector('.int-hdr');
+    const body=sec.querySelector('.int-body');
+    cat.questions.forEach((qa,i)=>{
+      const item=document.createElement('div');item.className='qa-item';
+      const aid='a-'+cat.category.replace(/\s+/g,'-')+'-'+i;
+      item.innerHTML=`<div class="q"><span class="q-num">Q${i+1}</span>${qa.q}</div>
+        <span class="a-toggle" onclick="toggleAnswer('${aid}',this)">Show answer</span>
+        <div class="a-text" id="${aid}"><div class="a">${qa.a}</div></div>`;
+      body.appendChild(item);
+    });
+    hdr.onclick=()=>sec.classList.toggle('open');
+    wrap.appendChild(sec);
+  });
+}
+
+function toggleAnswer(id,btn){
+  const el=document.getElementById(id);
+  const vis=el.classList.toggle('visible');
+  btn.textContent=vis?'Hide answer':'Show answer';
+}
+
+function showTab(t,btn){
+  ['all','daily','prerelease','interview'].forEach(id=>document.getElementById('tab-'+id).style.display='none');
+  document.getElementById('tab-'+t).style.display='';
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function resetAll(){
+  if(!confirm('Reset all progress?'))return;
+  checked={};save();
+  document.querySelectorAll('.ci').forEach(el=>el.classList.remove('done'));
+  updateProgress();
+}
+
+let dark=false;
+function toggleTheme(){
+  dark=!dark;
+  document.body.setAttribute('data-theme',dark?'dark':'');
+  document.getElementById('theme-btn').textContent=dark?'Light mode':'Dark mode';
+}
+
+const pw=document.getElementById('phases-wrap');
+PHASES.forEach(p=>pw.appendChild(buildPhase(p)));
+buildSimple(DAILY,document.getElementById('daily-wrap'));
+buildSimple(PRERELEASE,document.getElementById('pre-wrap'));
+buildInterview();
+updateProgress();
+</script>
